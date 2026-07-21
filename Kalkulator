@@ -1,0 +1,46 @@
+# Label dan Entry untuk angka kedua
+import tkinter as tk
+from tkinter import messagebox
+
+#Fungsi untuk menjumlahkan dua angka
+def jumlahkan():
+    try:
+        angka1 = float(entry1.get())
+        angka2 = float(entry2.get())
+        hasil = angka1 + angka2
+        label_hasil.config(text=f"Hasil: {hasil}")
+    except ValueError:
+        messagebox.showerror("Error","Masukkan angka yang valid")
+
+# Membuat jendela utama
+root = tk.Tk()
+root.geometry("800x600")
+root.configure(bg="orange")
+root.title("Aplikasi Penjumlahan")
+
+bg = tk.PhotoImage(file=" ")
+
+#Label dan Entry untuk angka pertama
+label1 =tk.Label(root, text="Angka Pertama:")
+label1.pack()
+
+entry1 = tk.Entry(root)
+entry1.pack()
+
+#Label dan Entry untuk angka kedua
+label2 = tk.Label(root, text="Angka Kedua:")
+label2.pack()
+
+entry2 = tk.Entry(root)
+entry2.pack()
+
+# Tombol menghitung jumlah
+tombol_jumlah = tk.Button(root, text=“Jumlah”, command=jumlahkan)
+tombol_jumlah.pack()
+
+# Label untuk menampilkan hasil
+label_hasil = tk.Label(root, text="Hasil:")
+label_hasil.pack()
+
+# Menjalankan aplikasi
+root.mainloop()
